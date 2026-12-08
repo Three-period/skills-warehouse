@@ -2,62 +2,40 @@
 
 个人 AI 协作规则与可独立调用的产品工作 Skills。
 
-## 结构
+## 选择 Skill
 
-- **RULES.md**：个人沟通与协作原则。与所有 Skills 分离；是否生效由使用者在对应平台主动配置。
-- **skills/requirement-clarification/SKILL.md**：需求调研与澄清。
-- **skills/business-process-modeling/SKILL.md**：业务流程建模。
-- **skills/business-specification/SKILL.md**：业务规格设计。
-- **skills/product-design-prd/SKILL.md**：产品方案与PRD。
-- **skills/product-review/SKILL.md**：产品方案评审。
-- **skills/b2b-interaction-design/SKILL.md**：B 端交互设计与一致性规范。
-- **skills/b2b-business-logic/SKILL.md**：原型业务状态、门禁与跨模块数据联动。
-- **skills/prototype-quality-audit/SKILL.md**：已实现原型的需求追踪、实测证据与回归审计。
+| 想完成的任务 | Skill | 主要交付物 |
+|---|---|---|
+| 从访谈和模糊诉求确认问题、证据及范围 | [需求调研与澄清](skills/requirement-clarification/SKILL.md) | 需求池、调研清单、资源与样本盘点 |
+| 还原整体或节点流程，核对上下游交接 | [业务流程建模](skills/business-process-modeling/SKILL.md) | AS-IS / TO-BE、单节点拆解、交接契约 |
+| 判断什么值得做、先做什么、选哪种手段 | [产品机会评估](skills/product-opportunity-assessment/SKILL.md) | 机会排序、平台或专项取舍、验证计划 |
+| 定义目标业务规则，或排查局部状态、权限和门禁 | [业务规格与 B 端业务逻辑](skills/business-specification/SKILL.md) | 完整业务规格，或局部规则及复验用例 |
+| 将已选业务方案转成系统能力与研发交付 | [产品方案与 PRD](skills/product-design-prd/SKILL.md) | PRD、功能与信息架构、追溯矩阵、验收用例 |
+| 设计或优化单个页面、入口、抽屉或反馈 | [B 端交互设计](skills/b2b-interaction-design/SKILL.md) | 页面交互规格、局部验收条件 |
+| 审查业务规格、PRD、原型设计或 AI 工作流 | [产品方案评审](skills/product-review/SKILL.md) | 分级问题、证据、修正建议 |
+| 核验已实现的原型或多轮修改 | [原型质量审计](skills/prototype-quality-audit/SKILL.md) | 需求追踪、运行证据、缺陷复现与回归 |
 
-每个 Skill 都是完整、独立的工作单元。**不存在必须先调用其他 Skill 的顺序**；不要求读取其他文件夹、历史项目或个人规则；不内置训练模式。
+原 `b2b-business-logic` 已并入 `business-specification`。原有的状态、门禁、版本或 Mock 任务可直接使用其中的「局部逻辑设计」。显式引用旧 Skill 名称或路径的配置可切换到同表的新入口。
 
-## 每一个 Skill 的构建规范
+[RULES.md](RULES.md) 是独立的个人协作规则，由使用者在相应平台配置。
 
-每个 Skill 单独放在与名称一致的文件夹下，只需一个 SKILL.md 即可运行。
+## 从需求到验证
 
-**文件头**（基于 Agent Skills 通用格式）：
+| 阶段 | 关键决策或交付 |
+|---|---|
+| S01 业务认知 / S02 需求分析 | 确认范围、业务问题、系统资源和证据 |
+| S03 现状建模 / S04 机会评估 | 还原实际流程，比较选项并决定建设范围 |
+| S05 目标业务与方案 / S06 产品建模 | 确定目标规则、方案与契约，形成 PRD、原型和验收用例 |
+| S07 实现交付 / S08 验证沉淀 | 按实际范围核验可运行版本、业务效果与迭代项 |
 
-~~~yaml
----
-name: business-process-modeling
-description: 说明该Skill能做什么、什么时候使用以及主要边界。
----
-~~~
+按任务进入对应阶段，证据变化时回看上游判断。整体产品与独立专项可以并行。整体维护共享对象和连接契约，专项维护自身闭环和验收。每阶段可以登记范围、交付物、负责人、依赖、准出和证据。
 
-**文件正文统一七部分**：
+## Skill 目录与验证
 
-1. **定位与适用范围**：解决什么任务；什么情况下不使用。
-2. **输入识别**：需要哪些资料；缺少资料时如何处理。
-3. **执行步骤**：从原始信息到结果的具体方法和判断依据。
-4. **关键规则**：不可违反的业务约束和逻辑边界。
-5. **输出规范**：交付的结构、格式、图表选择及简短示例。
-6. **质量检查**：交付前能够逐项检查的标准。
-7. **异常处理**：资料不足、规则冲突、失败、局限情况下怎么处理。
-
-以 business-process-modeling 为模板，其余 Skill 采用相同构建方式，但**不能复制与自身任务无关的业务内容**。
-
-## 独立性验收
-
-为每个 Skill 单独测试：
-1. 只提供本 Skill 和一份原始输入，不提供其他 Skill。
-2. 能独立识别任务、处理足量输入并形成可用输出。
-3. 缺失信息时标记待确认，能够安全继续的部分不阻塞。
-4. 输出符合自身适用范围，不越界接管其他任务。
-5. 新业务场景下仍然可用，不依赖代码检视等特定项目。
+- `SKILL.md` 是入口。用 `name` 和 `description` 声明名称、任务及触发场景，正文沿用定位、输入、步骤、规则、输出、质量检查和异常处理七部分。
+- `assets/` 保存可直接复制填写的交付模板。`references/` 保存按需查看的方法或示例。资源由本 Skill 的入口文档链接。
+- 每个 Skill 文件夹可独立调用。只提供当前 Skill 与原始业务材料，检查它能识别任务、形成交付，并对资料缺口标记影响与待确认项。
 
 ## 跨平台使用
 
-本仓库是**源文件仓库**，上传 GitHub 本身不等于自动安装。
-
-- 在支持 Agent Skills 的运行环境中，把单个 Skill 文件夹放入该环境支持的 Skill 路径。
-- Codex 常用项目目录：.agents/skills/。
-- Claude Code 常用项目目录：.claude/skills/。
-- ChatGPT 的可用 Skill 入口依当前产品和账号能力而定；可以按平台支持方式导入或手动使用这些指令。
-- RULES.md 需要单独复制/接入对应平台的全局或项目指令，不能假定会被自动读取。
-
-以上路径仅用于适配说明，不改变仓库中每个 Skill 的独立性。
+本仓库是 Skill 源文件。将完整 Skill 文件夹复制到工具支持的目录，保留其中的模板和参考资料。Codex 常用项目目录为 `.agents/skills/`，Claude Code 为 `.claude/skills/`。ChatGPT 可按账号可用入口导入，或手动使用其中的指令。
